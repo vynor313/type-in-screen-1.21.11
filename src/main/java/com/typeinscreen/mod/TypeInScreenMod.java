@@ -18,7 +18,6 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class TypeInScreenMod implements ModInitializer {
-
     private static final Map<String, Formatting> COLOR_MAP = new LinkedHashMap<>();
 
     static {
@@ -43,7 +42,6 @@ public class TypeInScreenMod implements ModInitializer {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
                 dispatcher.register(
                         CommandManager.literal("type")
-                                .requires(source -> source.hasPermissionLevel(2))
                                 .then(CommandManager.argument("color", StringArgumentType.word())
                                         .suggests(COLOR_SUGGESTIONS)
                                         .then(CommandManager.argument("message", StringArgumentType.greedyString())
@@ -63,6 +61,7 @@ public class TypeInScreenMod implements ModInitializer {
                                                         player.networkHandler.sendPacket(new TitleFadeS2CPacket(3, 24, 3));
                                                         player.networkHandler.sendPacket(new TitleS2CPacket(titleText));
                                                     }
+
                                                     return 1;
                                                 })))
                 )
